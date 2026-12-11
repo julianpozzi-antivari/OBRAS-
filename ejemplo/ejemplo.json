@@ -1,0 +1,14 @@
+{"id":"ejemplo2024","anio":2024,"nro":1,"codigo":"I.M.2024-0001","tipo":"Mantenimiento correctivo","titulo":"Punto de acceso de control en Sitio 7 (muelle ANTIVARI)","estado":"eje","fechaRegistro":"2024-03-19","registradoPor":"G.HARRIS","responsable":"D.Ayala","fechaRequerida":"","inicioCond":"Con disponibilidad de materiales","fechaInicio":"","ejecutor":"Contratistas","empresa":"Waldemar Construcciones","dias":0,"horasDia":8,
+"insumosPlan":"Consumo eléctrico, uso de plasma / oxicorte, soldadora eléctrica, amoladora, tubo de gas, tubo de oxígeno, electrodos",
+"tareas":[{"id":"t1","txt":"Retiro de material colapsado en punto de acceso oeste (Sitio 7)","done":false},{"id":"t2","txt":"Montaje de platea base y construcción de punto de acceso","done":false},{"id":"t3","txt":"Montaje de cableado eléctrico de alimentación trifásica","done":false},{"id":"t4","txt":"Montaje de monitoreo y sistema","done":false}],
+"ingenieria":"16-02-2016 se realizó la ingeniería","proyecto":"Punto de acceso y control PPBIP en Sitio 7. Mejorar las instalaciones de control y establecer un punto de ingreso con acceso al personal de TERMINAL ANTIVARI","area":"Área asignada a mejora en el Check Point de S 7","tc":112,
+"fotos":[
+{"id":"x1","fase":"ante","ts":1710849600000,"caption":"Modelo 3D de la garita de control","file":"f1.jpg"},
+{"id":"x2","fase":"ante","ts":1710849660000,"caption":"Vista aérea del muelle y la terminal","file":"f2.jpg"},
+{"id":"x3","fase":"ante","ts":1710849720000,"caption":"Ubicación del punto de acceso en Sitio 7","file":"f3.jpg"},
+{"id":"x4","fase":"ante","ts":1710849780000,"caption":"Garita proyectada sobre el cerco perimetral","file":"f4.jpg"},
+{"id":"x5","fase":"ante","ts":1710849840000,"caption":"Plano en planta: seguridad, registro y entrada","file":"f5.jpg"},
+{"id":"x6","fase":"ini","ts":1710850200000,"caption":"Cerco perimetral oeste con postes colapsados","file":"f6.jpg"},
+{"id":"x7","fase":"ini","ts":1710850260000,"caption":"Cerco junto al rack de cañerías","file":"f7.jpg"},
+{"id":"x8","fase":"ini","ts":1710850320000,"caption":"Acceso actual con alambrado caído","file":"f8.jpg"},
+{"id":"x9","fase":"ini","ts":1710850380000,"caption":"Camino de ingreso al Sitio 7","file":"f9.jpg"}]}

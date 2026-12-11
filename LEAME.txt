@@ -1,0 +1,91 @@
+OBRAS Y MANTENIMIENTO - v1.1.0 (con sincronización a Google Drive)
+===================================================================
+
+Qué es
+- App para PC (Windows), tablet y celular (Android/iPhone): obras, solicitud, ejecución,
+  fotos, costos, informe, Excel.
+- Funciona SIN internet: cada equipo guarda su copia. Con Google Drive conectado, los
+  cambios se suben solos cuando hay conexión y los de los demás equipos aparecen en
+  uno o dos minutos.
+
+Archivos del paquete
+ obras-app/   -> la app (esto es lo que se publica en la dirección web)
+ Codigo.gs    -> el servicio que guarda todo en Google Drive (se pega en Apps Script)
+
+
+1) Publicar la app una sola vez (gratis)
+-----------------------------------------
+La app necesita una dirección https. Opciones:
+ A. Netlify Drop: https://app.netlify.com/drop -> arrastrar la carpeta "obras-app".
+ B. GitHub Pages: subir el contenido de "obras-app" a un repositorio > Settings > Pages.
+ C. Cualquier hosting estático con https (Cloudflare Pages, servidor de la empresa, etc.).
+Si ya estaba publicada la v1.0, basta con reemplazar los archivos en el mismo lugar:
+cada equipo muestra "Hay una versión nueva" > Actualizar. Los datos no se borran.
+
+
+2) Crear el servicio de Google Drive (una sola vez, 10 minutos)
+----------------------------------------------------------------
+Hacerlo con la cuenta de Google de la empresa que va a ser dueña de los datos.
+
+ a. En Google Drive crear una carpeta, por ejemplo "Obras Mantenimiento"
+    (puede estar en una unidad compartida de la empresa).
+    Abrirla y copiar el ID: la parte final del link
+    https://drive.google.com/drive/folders/ESTE_ES_EL_ID
+
+ b. Entrar a https://script.google.com > "Nuevo proyecto".
+    Borrar lo que aparece y pegar TODO el contenido de Codigo.gs.
+    Arriba completar:
+      CLAVE      = una clave larga inventada (ej. Obras-Planta-7f3K9q2Lw)
+      CARPETA_ID = el ID copiado en el paso a.
+    Guardar (ícono de disquete). Ponerle nombre al proyecto, ej. "Obras Sync".
+
+ c. Botón "Implementar" > "Nueva implementación" > engranaje > "Aplicación web".
+      Ejecutar como:        Yo (la cuenta de la empresa)
+      Quién tiene acceso:   Cualquier persona
+    "Implementar" > autorizar los permisos que pide Google (acceso a Drive).
+    Copiar la "URL de la aplicación web" (termina en /exec).
+
+    * "Cualquier persona" es necesario para que las tablets se conecten sin iniciar
+      sesión; lo que protege los datos es la CLAVE. No compartir la clave fuera del equipo
+      de trabajo. Si esa opción no aparece, el administrador de Google Workspace de la
+      empresa la tiene bloqueada: pedirle que la habilite para este script.
+
+ d. En CADA equipo (PC y tablets): abrir la app > Ajustes (engranaje) >
+    "Sincronización con Google Drive" > pegar la URL y la clave > "Conectar y sincronizar".
+    Las obras que ya había en ese equipo se suben solas.
+
+ Si más adelante se modifica Codigo.gs: Implementar > Gestionar implementaciones >
+ lápiz > Versión: "Nueva versión" > Implementar. Así la URL sigue siendo la misma.
+
+
+3) Instalar la app en cada equipo
+----------------------------------
+ - Windows (PC): abrir el link en Chrome o Edge > ícono "Instalar" en la barra de
+   direcciones (o menú ⋯ > Aplicaciones > Instalar). Queda en el menú Inicio y en el
+   escritorio, en su propia ventana.
+ - Android (tablet/celular): abrir el link en Chrome > "Instalar" (o menú ⋮ > Instalar app).
+ - iPhone/iPad: abrir el link en Safari > Compartir > Agregar a inicio.
+ - Abrirla una vez con internet. Después funciona también sin conexión.
+
+
+4) Cómo funciona la sincronización
+-----------------------------------
+ - Arriba a la derecha se ve el estado: "Drive ✓ hh:mm" (al día), "N sin subir",
+   "Sin conexión" o "Drive: error". Tocarlo sincroniza en ese momento.
+ - Se sincroniza al abrir la app, al guardar cambios, al volver la conexión y cada
+   minuto y medio con la app abierta.
+ - Si dos equipos modifican la MISMA obra sin conexión, queda la versión modificada
+   más recientemente; las fotos y anotaciones de bitácora de ambos se conservan.
+ - Las fotos se bajan a cada equipo para poder verlas sin internet.
+ - Obras y fotos eliminadas van a la papelera de Drive (se recuperan durante 30 días).
+ - La obra de ejemplo no se sube a Drive.
+ - En Drive quedan: carpeta "obras" (un archivo por obra), carpeta "fotos" y
+   "_indice.json". No editar ni mover esos archivos a mano.
+ - Si varias personas crean obras SIN conexión al mismo tiempo, el número de obra se
+   puede repetir: conviene usar un prefijo distinto en cada equipo (Ajustes).
+
+
+5) Respaldos
+-------------
+ Drive ya funciona como respaldo. Igual se puede hacer un archivo completo desde
+ Ajustes > "Respaldar todo", e importarlo con "Importar respaldo".
